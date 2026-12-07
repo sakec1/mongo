@@ -1,0 +1,84 @@
+
+#!/bin/bash
+
+# 1. Start MongoDB service
+sudo service mongod start
+
+# 2. Create database and execute operations
+mongo SocialMedia --eval '
+
+# 3. Create collection
+db.createCollection("posts");
+
+# 4. Insert one post
+db.posts.insertOne({
+    post_id: 1,
+    username: "Tanish",
+    content: "Learning MongoDB",
+    likes: 100,
+    comments: 20,
+    date: new Date()
+});
+
+# 5. Insert multiple posts
+db.posts.insertMany([
+    {
+        post_id: 2,
+        username: "Rahul",
+        content: "Enjoying my weekend",
+        likes: 50,
+        comments: 10,
+        date: new Date()
+    },
+    {
+        post_id: 3,
+        username: "Amit",
+        content: "Exploring Big Data",
+        likes: 75,
+        comments: 15,
+        date: new Date()
+    },
+    {
+        post_id: 4,
+        username: "Priya",
+        content: "MongoDB is interesting",
+        likes: 120,
+        comments: 30,
+        date: new Date()
+    }
+]);
+
+# 6. Display all posts
+print("ALL POSTS:");
+printjson(db.posts.find().toArray());
+
+# 7. Search post by username
+print("SEARCH POST:");
+printjson(db.posts.find({username: "Tanish"}).toArray());
+
+# 8. Update operation
+db.posts.updateOne(
+    {post_id: 1},
+    {$set: {
+        content: "Learning MongoDB and NoSQL",
+        likes: 200,
+        comments: 25
+    }}
+);
+
+# 9. Display updated post
+print("UPDATED POST:");
+printjson(db.posts.findOne({post_id: 1}));
+
+# 10. Delete a post
+db.posts.deleteOne({post_id: 4});
+
+# 11. Display remaining posts
+print("REMAINING POSTS:");
+printjson(db.posts.find().toArray());
+
+# 12. Count total posts
+print("TOTAL POSTS:");
+print(db.posts.countDocuments());
+
+'
